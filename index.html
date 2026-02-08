@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>LES PRINCES DU HASH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Roboto',sans-serif;
+  background:url('https://i.postimg.cc/P5SVNGHg/IMG-2792.jpg') center/cover no-repeat;
+  color:white;
+  min-height:100vh;
+}
+
+header{
+  text-align:center;
+  position:relative;
+}
+
+header img{
+  width:220px;
+  margin-top:100px;
+  border-radius:20px;
+}
+
+.lang{
+  position:absolute;
+  top:20px;
+  right:20px;
+}
+
+.lang button{
+  background:transparent;
+  border:2px solid #FFF700;
+  color:#FFF700;
+  margin-left:5px;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+section{
+  text-align:center;
+  padding:20px;
+}
+
+#home button{
+  margin-top:30px;
+  padding:12px 30px;
+  background:transparent;
+  border:2px solid #FFF700;
+  color:white;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#products{
+  display:none;
+}
+
+#backButton{
+  position:absolute;
+  top:20px;
+  left:20px;
+  padding:8px 15px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#categories{
+  margin:20px 0;
+}
+
+#categories button{
+  margin:5px;
+  padding:8px 15px;
+  background:transparent;
+  border:2px solid #FFF700;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#productsContainer{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.produit{
+  width:90%;
+  max-width:400px;
+  background:rgba(0, 0, 0, 0.67);
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:25px;
+  box-shadow:0 0 15px rgba(255, 255, 0, 0.57);
+}
+
+.produit img,
+.produit video{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+.produit h2{
+  font-family:'Montserrat',sans-serif;
+}
+
+.prix-list{
+  list-style:none;
+  padding:0;
+}
+
+.prix-list li{
+  background:rgba(255, 247, 0, 0.86);
+  margin-bottom:10px;
+  padding:10px;
+  border-radius:10px;
+}
+
+.prix-list button{
+  margin-top:8px;
+  width:100%;
+  padding:8px;
+  border:none;
+  border-radius:8px;
+  background:#000000;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="https://i.postimg.cc/j2Vt9wkg/D3D0A1C7-7666-431B-A4EE-BBC721DC3002.png">
+  <div class="lang">
+    <button onclick="setLang('fr')">🇫🇷</button>
+    <button onclick="setLang('es')">🇪🇸</button>
+  </div>
+</header>
+
+<section id="home">
+  <p data-fr="Bienvenue dans l'application LES PRINCES DU HASH 26 ⬇️"
+     data-es="Bienvenido a la aplicación LES PRINCES DU HASH 26 ⬇️"></p>
+  <button onclick="goProducts()" data-fr="Accéder au menu" data-es="Acceder al menú"></button>
+</section>
+
+<section id="products">
+  <button id="backButton" onclick="goHome()">🔙</button>
+
+  <h1 data-fr="Nos Produits" data-es="Nuestros productos"
+      style="color:#ffffff;font-size:42px;"></h1>
+
+  <div id="categories">
+    <button onclick="filtrer('all')">Tout</button>
+    <button onclick="filtrer('🍫')">🍫</button>
+    <button onclick="filtrer('☘️')">☘️</button>
+    <button onclick="filtrer('❄️')">❄️</button>
+  </div>
+
+  <div id="productsContainer"></div>
+</section>
+
+<footer>© Les Princes Du Hash 26</footer>
+
+<script>
+const CONTACT="lesprincesdelaville26";
+
+const PRODUITS=[
+{
+  titre: "🇲🇦 STATIC 90/120u No Farm",
+  type: "🍫",
+  mediaType: "image",
+  media: "https://i.postimg.cc/QMnsXPDQ/IMG-2723.jpg",
+  prix: ["2g – 20€", "5g – 40€", "+"]
+},
+{
+  titre: "🇲🇦 SUPER MOUSSE",
+  type: "🍫",
+  mediaType: "image",
+  media: "https://i.postimg.cc/CKwhpkqq/IMG-2894.jpg",
+  prix: ["5g – 20€", "10g – 40€", "+"]
+},
+{
+  titre: "🇫🇷🚬Marlboro Francaise",
+  type: "🍫",
+  mediaType: "image",
+  media: "https://i.postimg.cc/PxWZSmYg/IMG-2897.jpg",
+  prix: ["1 Cartouche – 50€", "5 Cartouche – 200€", "+"]
+},
+{
+  titre: "🇮🇳 KETAMINE",
+  type: "🍫",
+  mediaType: "image",
+  media: "https://i.postimg.cc/DZPJr7KF/IMG-2899.jpg",
+  prix: ["1g – 20€", "3g – 50€", "+"]
+},
+{
+  titre: "🇳🇱🍬 ECSTASY 280mg",
+  type: "🍫",
+  mediaType: "image",
+  media: "https://i.postimg.cc/ncRmSV9Q/IMG-2898.jpg",
+  prix: ["1Taz – 10€", "3Taz – 20€", "+"]
+},
+{
+  titre:"🌿🇳🇱 AMNESIA KUSH",
+  type:"☘️",
+  mediaType:"image",
+  media:"https://i.postimg.cc/TPf7Nm08/IMG-2694.jpg",
+  prix:["2g – 20€","5g – 40€","+"]
+},
+{
+  titre:"🇨🇦🍋 PURPLE KUSH",
+  type:"☘️",
+  mediaType:"image",
+  media:"https://i.postimg.cc/4NwQ4MbD/IMG-2692.jpg",
+  prix:["2g – 20€","5g – 40€","+"]
+},
+{
+  titre:"🐟 L'Écaille",
+  type:"❄️",
+  mediaType:"image",
+  media:"https://i.postimg.cc/HLtLrBmm/IMG-2893.jpg",
+  prix:["2g – 20€","5g – 40€","+"]
+}
+];
+
+let currentLang=localStorage.getItem("lang")||"fr";
+
+function setLang(lang){
+  currentLang=lang;
+  localStorage.setItem("lang",lang);
+  document.querySelectorAll("[data-fr]").forEach(el=>{
+    el.textContent=el.dataset[lang];
+  });
+}
+setLang(currentLang);
+
+function goProducts(){
+  home.style.display="none";
+  products.style.display="block";
+}
+
+function goHome(){
+  products.style.display="none";
+  home.style.display="block";
+}
+
+const container=document.getElementById("productsContainer");
+
+function afficherProduits(liste){
+  container.innerHTML="";
+  liste.forEach(p=>{
+    const media=p.mediaType==="video"
+      ? `<video src="${p.media}" controls muted loop></video>`
+      : `<img src="${p.media}">`;
+
+    container.innerHTML+=`
+    <div class="produit">
+      ${media}
+      <h2>${p.titre}</h2>
+      <ul class="prix-list">
+        ${p.prix.map(pr=>`
+        <li>
+          ${pr}
+          <button onclick="commander('${p.titre} - ${pr}')">Commander</button>
+        </li>`).join("")}
+      </ul>
+    </div>`;
+  });
+}
+
+function filtrer(type){
+  if(type==="all") afficherProduits(PRODUITS);
+  else afficherProduits(PRODUITS.filter(p=>p.type===type));
+}
+
+function commander(txt){
+  const msg=encodeURIComponent("Bonjour je souhaite commander : "+txt);
+  window.open(`https://t.me/${CONTACT}?text=${msg}`,"_blank");
+}
+
+afficherProduits(PRODUITS);
+</script>
+
+</body>
+</html>
